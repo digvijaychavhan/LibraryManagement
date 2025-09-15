@@ -59,7 +59,7 @@ public class BookService {
     @Transactional
     public BookResponse updateStatus(UUID id, AvailabilityStatus status) {
         Book b = bookRepository.findById(id).orElseThrow(() -> new RuntimeException("Not found"));
-        com.example.library.domain.AvailabilityStatus old = b.getAvailabilityStatus();
+        AvailabilityStatus old = b.getAvailabilityStatus();
         b.setAvailabilityStatus(status);
         b = bookRepository.save(b);
         if (old == AvailabilityStatus.BORROWED && status == AvailabilityStatus.AVAILABLE) {
